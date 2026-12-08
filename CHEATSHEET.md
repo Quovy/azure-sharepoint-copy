@@ -154,13 +154,8 @@ RCLONE_NO_TRAVERSE=true                  # skip destination listing — see cave
 
 ### Cannot be overridden this way
 
-Already passed explicitly, so env vars lose:
-
-```
---create-empty-src-dirs  --checkers  --transfers  --contimeout  --timeout
---retries  --low-level-retries  --onedrive-upload-cutoff --onedrive-chunk-size
---ignore-size  --ignore-checksum  --stats  --use-json-log  --log-level
-```
+Already passed explicitly, so env vars lose: every flag that
+[`app/transfer.sh`](app/transfer.sh) passes to `rclone copy`.
 
 `--create-empty-src-dirs` is the empty-folder problem — it needs PR #5 and a new
 image. (`RCLONE_CHECKERS`/`RCLONE_TRANSFERS` *do* work, because `transfer.sh`
