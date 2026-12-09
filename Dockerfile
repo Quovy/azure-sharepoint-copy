@@ -3,15 +3,15 @@
 # Built once by the publisher and distributed by digest. Customers never build
 # this image, so no customer deployment depends on the Alpine or rclone
 # download endpoints being reachable.
-FROM alpine:3.22.7@sha256:2e0b81d60597f449baa56dc25d355367869d2dca4cd57e866f1e2b52af3eb55f AS downloader
+FROM alpine:3.22.8@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS downloader
 
 ARG TARGETARCH=amd64
-ARG RCLONE_VERSION=1.75.2
+ARG RCLONE_VERSION=1.76.0
 
 RUN apk add --no-cache ca-certificates curl unzip \
     && case "${TARGETARCH}" in \
-         amd64) archive_arch="amd64"; archive_sha="349ac8fba6ff65d6247043f1750cdcb518ec5d500ef91463a10d37c0ccdf3702" ;; \
-         arm64) archive_arch="arm64"; archive_sha="7e1e8d69654941b7b7df84ee74c5f7fb09cce7d5496947fb7bf16b55ff427d10" ;; \
+         amd64) archive_arch="amd64"; archive_sha="b00f00b3266c3764413afe599d3ec316f6f43b3e0ea8a0bc1d186d2133e46df7" ;; \
+         arm64) archive_arch="arm64"; archive_sha="ee169016675e23a69d77240565133ff7dbc9b33d16fa8f7053d4af39f1eaeb78" ;; \
          *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
        esac \
     && archive="rclone-v${RCLONE_VERSION}-linux-${archive_arch}.zip" \
@@ -22,7 +22,7 @@ RUN apk add --no-cache ca-certificates curl unzip \
     && unzip -q "/tmp/${archive}" -d /tmp/rclone \
     && install -m 0755 "/tmp/rclone/rclone-v${RCLONE_VERSION}-linux-${archive_arch}/rclone" /usr/local/bin/rclone
 
-FROM alpine:3.22.7@sha256:2e0b81d60597f449baa56dc25d355367869d2dca4cd57e866f1e2b52af3eb55f
+FROM alpine:3.22.8@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
 
 LABEL org.opencontainers.image.title="azure-sharepoint-copy" \
       org.opencontainers.image.description="One-way scheduled copy from Azure Files or ADLS Gen2 to a SharePoint document library." \
