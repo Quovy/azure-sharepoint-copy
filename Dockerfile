@@ -6,12 +6,12 @@
 FROM alpine:3.22.8@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS downloader
 
 ARG TARGETARCH=amd64
-ARG RCLONE_VERSION=1.76.0
+ARG RCLONE_VERSION=1.76.1
 
 RUN apk add --no-cache ca-certificates curl unzip \
     && case "${TARGETARCH}" in \
-         amd64) archive_arch="amd64"; archive_sha="b00f00b3266c3764413afe599d3ec316f6f43b3e0ea8a0bc1d186d2133e46df7" ;; \
-         arm64) archive_arch="arm64"; archive_sha="ee169016675e23a69d77240565133ff7dbc9b33d16fa8f7053d4af39f1eaeb78" ;; \
+         amd64) archive_arch="amd64"; archive_sha="76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31" ;; \
+         arm64) archive_arch="arm64"; archive_sha="3eef4b7ed3f71f9d8c37ab63939caafb35f61441819bb91c53b4ce5c1181c698" ;; \
          *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
        esac \
     && archive="rclone-v${RCLONE_VERSION}-linux-${archive_arch}.zip" \
