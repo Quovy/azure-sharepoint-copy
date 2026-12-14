@@ -6,6 +6,7 @@ dist/
 .claude/
 AGENTS.md
 CLAUDE.md
+CHEATSHEET.md
 
 # Real job files name a customer and carry their tenant id, client id,
 # subscription id, storage account and SharePoint site URL. `copyctl.py new`
